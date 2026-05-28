@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { DashboardLayout } from '@/components/templates/DashboardLayout'
 import { Card, CardContent, CardHeader } from '@/components/atoms/Card'
+import { Badge } from '@/components/atoms/Badge'
 import Calendar from 'react-calendar'
 import { FERIADOS_JUDICIALES_VE } from '@/lib/calendar'
 import { esDiaHabilVE } from '@/lib/calendar'
@@ -23,10 +24,10 @@ export default function CalendarioPage() {
       <div className="space-y-6">
         <div>
           <h1 className="text-2xl font-bold text-corporativo-800">
-            Calendario Judicial
+            Calendario de Audiencias
           </h1>
           <p className="text-corporativo-500 mt-1">
-            Feriados judiciales y días hábiles mercantiles de Venezuela
+            Audiencias programadas y feriados judiciales
           </p>
         </div>
 
@@ -49,7 +50,7 @@ export default function CalendarioPage() {
             </Card>
           </div>
 
-          <div>
+          <div className="space-y-4">
             <Card>
               <CardHeader>
                 <h2 className="font-semibold text-corporativo-700">
@@ -88,41 +89,27 @@ export default function CalendarioPage() {
                       Día hábil mercantil
                     </p>
                     <p className="text-xs text-green-500 mt-1">
-                      No hay feriados registrados para esta fecha
+                      No hay feriados registrados
                     </p>
                   </div>
                 ) : (
                   <p className="text-corporativo-400 text-sm">
-                    Seleccione una fecha para ver los feriados
+                    Seleccione una fecha para ver detalles
                   </p>
                 )}
               </CardContent>
             </Card>
 
-            <Card className="mt-4">
+            <Card>
               <CardHeader>
                 <h2 className="font-semibold text-corporativo-700">
-                  Feriados Recurrentes
+                  Audiencias Programadas
                 </h2>
               </CardHeader>
               <CardContent>
-                <div className="space-y-2">
-                  {FERIADOS_JUDICIALES_VE.filter((f) => f.recurrente).map(
-                    (f) => (
-                      <div
-                        key={f.fecha + f.descripcion}
-                        className="flex items-center justify-between text-sm"
-                      >
-                        <span className="text-corporativo-600">
-                          {f.descripcion}
-                        </span>
-                        <span className="text-xs text-corporativo-400">
-                          {f.fecha}
-                        </span>
-                      </div>
-                    ),
-                  )}
-                </div>
+                <p className="text-corporativo-400 text-sm text-center py-4">
+                  No hay audiencias programadas
+                </p>
               </CardContent>
             </Card>
           </div>

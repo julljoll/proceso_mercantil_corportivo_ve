@@ -1,8 +1,8 @@
 {
-  "name": "mercantil-corp-ve",
-  "version": "1.0.0",
+  "name": "mercantil-litigio-ve",
+  "version": "2.0.0",
   "private": true,
-  "description": "Plataforma de gestión de procesos mercantiles corporativos venezolanos",
+  "description": "Seguimiento de demandas y procesos mercantiles venezolanos con alertas",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -19,6 +19,7 @@
   "dependencies": {
     "@neondatabase/serverless": "^0.9.0",
     "@octokit/rest": "^22.0.1",
+    "@payloadcms/db-mongodb": "^2.0.0",
     "@payloadcms/plugin-form-builder": "^1.0.0",
     "@payloadcms/richtext-lexical": "^0.1.0",
     "class-variance-authority": "^0.7.0",
@@ -42,6 +43,7 @@
     "@playwright/test": "^1.44.0",
     "@testing-library/jest-dom": "^6.4.0",
     "@testing-library/react": "^16.0.0",
+    "@types/jest": "^30.0.0",
     "@types/node": "^20.0.0",
     "@types/node-cron": "^3.0.11",
     "@types/react": "^18.3.0",

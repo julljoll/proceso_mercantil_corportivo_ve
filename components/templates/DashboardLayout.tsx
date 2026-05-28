@@ -5,16 +5,16 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils/cn'
 import {
-  Building2,
-  FileText,
+  LayoutDashboard,
+  Scale,
   Calendar,
   Clock,
   Users,
-  LayoutDashboard,
   Menu,
   X,
   ChevronRight,
-  Scale,
+  Bell,
+  Gavel,
 } from 'lucide-react'
 
 interface NavItem {
@@ -26,11 +26,9 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { label: 'Dashboard', href: '/dashboard', icon: <LayoutDashboard size={20} /> },
   { label: 'Demandas', href: '/demandas', icon: <Scale size={20} /> },
-  { label: 'Sociedades', href: '/sociedades', icon: <Building2 size={20} /> },
-  { label: 'Actas', href: '/actas', icon: <FileText size={20} /> },
+  { label: 'Audiencias', href: '/calendario', icon: <Calendar size={20} /> },
   { label: 'Plazos', href: '/plazos', icon: <Clock size={20} /> },
-  { label: 'Calendario', href: '/calendario', icon: <Calendar size={20} /> },
-  { label: 'Usuarios', href: '/usuarios', icon: <Users size={20} /> },
+  { label: 'Alertas', href: '/usuarios', icon: <Bell size={20} /> },
 ]
 
 interface DashboardLayoutProps {
@@ -54,10 +52,10 @@ function DashboardLayout({ children }: DashboardLayoutProps) {
           <div className="flex items-center justify-between h-16 px-6 border-b border-corporativo-100">
             <Link href="/dashboard" className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-lg bg-corporativo-500 flex items-center justify-center">
-                <Building2 size={18} className="text-white" />
+                <Gavel size={18} className="text-white" />
               </div>
               <span className="font-semibold text-corporativo-800">
-                MercantilCorp
+                MercantilLitigio
               </span>
             </Link>
             <button
@@ -92,7 +90,7 @@ function DashboardLayout({ children }: DashboardLayoutProps) {
 
           <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-corporativo-100">
             <div className="text-xs text-corporativo-400 text-center">
-              MercantilCorp VE v1.0.0
+              MercantilLitigio VE v2.0.0
             </div>
           </div>
         </aside>

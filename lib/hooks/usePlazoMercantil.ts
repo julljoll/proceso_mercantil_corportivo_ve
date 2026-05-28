@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { getEstadoPlazo, getDiasRestantes } from '@/lib/legal-rules/plazos-mercantiles'
+import { differenceInCalendarDays } from 'date-fns'
 
 interface PlazoMercantilState {
   estado: 'pendiente' | 'vencido' | 'proximo'
@@ -9,22 +9,18 @@ interface PlazoMercantilState {
   color: 'green' | 'yellow' | 'red' | 'gray'
 }
 
-export function usePlazoMercantil(fechaVencimiento: Date): PlazoMercantilState {
+export function usePlazoProcesal(fechaVencimiento: Date): PlazoMercantilState {
   const [state, setState] = useState<PlazoMercantilState>(() => {
-    const estado = getEstadoPlazo(fechaVencimiento)
-    const diasRestantes = getDiasRestantes(fechaVencimiento)
-    return {
-      estado,
-      diasRestantes,
-      color: getColor(estado),
-    }
+    const diasRestantes = differenceInCalendarDays(fechaVencimiento, new Date())
+    const estado = diasRestantes < 0 ? 'vencido' : diasRestantes <= 5 ? 'proximo' : 'pendiente'
+    return { estado, diasRestantes: Math.max(0, diasRestantes), color: getColor(estado) }
   })
 
   useEffect(() => {
     const interval = setInterval(() => {
-      const estado = getEstadoPlazo(fechaVencimiento)
-      const diasRestantes = getDiasRestantes(fechaVencimiento)
-      setState({ estado, diasRestantes, color: getColor(estado) })
+      const diasRestantes = differenceInCalendarDays(fechaVencimiento, new Date())
+      const estado = diasRestantes < 0 ? 'vencido' : diasRestantes <= 5 ? 'proximo' : 'pendiente'
+      setState({ estado, diasRestantes: Math.max(0, diasRestantes), color: getColor(estado) })
     }, 60000)
 
     return () => clearInterval(interval)
@@ -35,13 +31,9 @@ export function usePlazoMercantil(fechaVencimiento: Date): PlazoMercantilState {
 
 function getColor(estado: 'pendiente' | 'vencido' | 'proximo'): PlazoMercantilState['color'] {
   switch (estado) {
-    case 'pendiente':
-      return 'green'
-    case 'proximo':
-      return 'yellow'
-    case 'vencido':
-      return 'red'
-    default:
-      return 'gray'
+    case 'pendiente': return 'green'
+    case 'proximo': return 'yellow'
+    case 'vencido': return 'red'
+    default: return 'gray'
   }
 }

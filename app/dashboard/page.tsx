@@ -2,32 +2,32 @@
 
 import { DashboardLayout } from '@/components/templates/DashboardLayout'
 import { Card, CardContent, CardHeader } from '@/components/atoms/Card'
-import { Building2, FileText, Clock, AlertTriangle } from 'lucide-react'
+import { Gavel, Scale, Calendar, Bell } from 'lucide-react'
 
 const stats = [
   {
-    label: 'Sociedades Activas',
+    label: 'Casos Activos',
     value: '0',
-    icon: <Building2 size={24} className="text-corporativo-500" />,
+    icon: <Scale size={24} className="text-corporativo-500" />,
     color: 'bg-corporativo-50',
   },
   {
-    label: 'Actas Pendientes',
+    label: 'Próximas Audiencias',
     value: '0',
-    icon: <FileText size={24} className="text-dorado-500" />,
+    icon: <Calendar size={24} className="text-dorado-500" />,
     color: 'bg-dorado-50',
   },
   {
     label: 'Plazos por Vencer',
     value: '0',
-    icon: <Clock size={24} className="text-orange-500" />,
+    icon: <Bell size={24} className="text-orange-500" />,
     color: 'bg-orange-50',
   },
   {
-    label: 'Plazos Vencidos',
+    label: 'Casos Sentenciados',
     value: '0',
-    icon: <AlertTriangle size={24} className="text-red-500" />,
-    color: 'bg-red-50',
+    icon: <Gavel size={24} className="text-green-500" />,
+    color: 'bg-green-50',
   },
 ]
 
@@ -40,7 +40,7 @@ export default function DashboardPage() {
             Panel de Control
           </h1>
           <p className="text-corporativo-500 mt-1">
-            Resumen de procesos mercantiles corporativos
+            Seguimiento de procesos mercantiles en curso
           </p>
         </div>
 
@@ -68,12 +68,12 @@ export default function DashboardPage() {
           <Card>
             <CardHeader>
               <h2 className="font-semibold text-corporativo-700">
-                Próximos Plazos
+                Próximos Vencimientos
               </h2>
             </CardHeader>
             <CardContent>
               <p className="text-corporativo-400 text-sm text-center py-8">
-                No hay plazos próximos registrados
+                No hay vencimientos próximos registrados
               </p>
             </CardContent>
           </Card>
@@ -81,12 +81,12 @@ export default function DashboardPage() {
           <Card>
             <CardHeader>
               <h2 className="font-semibold text-corporativo-700">
-                Últimas Actas
+                Últimas Actualizaciones
               </h2>
             </CardHeader>
             <CardContent>
               <p className="text-corporativo-400 text-sm text-center py-8">
-                No hay actas registradas
+                No hay actividad reciente
               </p>
             </CardContent>
           </Card>

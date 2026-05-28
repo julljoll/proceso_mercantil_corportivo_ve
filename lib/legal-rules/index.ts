@@ -1,19 +1,4 @@
 export {
-  calcularFechaVencimiento,
-  getDiasRestantes,
-  getEstadoPlazo,
-  esFeriado,
-  PLAZOS_MERCANTILES,
-} from './plazos-mercantiles'
-
-export {
-  parseRif,
-  formatRIF,
-  esRifValido,
-  getTipoPersona,
-} from './rif-validator'
-
-export {
   PLAZOS_PROCESALES,
   getPlazosPorProcedimiento,
   calcularEtapasProcesales,

@@ -8,16 +8,8 @@ export const Usuarios: CollectionConfig = {
     group: 'Administración',
   },
   fields: [
-    {
-      name: 'nombre',
-      type: 'text',
-      required: true,
-    },
-    {
-      name: 'apellido',
-      type: 'text',
-      required: true,
-    },
+    { name: 'nombre', type: 'text', required: true },
+    { name: 'apellido', type: 'text', required: true },
     {
       name: 'rol',
       type: 'select',
@@ -30,9 +22,6 @@ export const Usuarios: CollectionConfig = {
         { label: 'Cliente', value: 'cliente' },
       ],
     },
-    {
-      name: 'telefono',
-      type: 'text',
-    },
+    { name: 'telefono', type: 'text' },
   ],
 }

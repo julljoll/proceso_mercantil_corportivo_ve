@@ -2,9 +2,8 @@
 
 import { DashboardLayout } from '@/components/templates/DashboardLayout'
 import { Card, CardContent, CardHeader } from '@/components/atoms/Card'
-import { PlazoMercantilCalendar } from '@/components/organisms/PlazoMercantilCalendar'
 import { Badge } from '@/components/atoms/Badge'
-import { PLAZOS_MERCANTILES } from '@/lib/legal-rules/plazos-mercantiles'
+import { PLAZOS_PROCESALES } from '@/lib/legal-rules/plazos-procesales-mercantiles'
 
 export default function PlazosPage() {
   return (
@@ -12,10 +11,10 @@ export default function PlazosPage() {
       <div className="space-y-6">
         <div>
           <h1 className="text-2xl font-bold text-corporativo-800">
-            Plazos Mercantiles
+            Plazos Procesales Mercantiles
           </h1>
           <p className="text-corporativo-500 mt-1">
-            Cálculo y seguimiento de plazos del Código de Comercio de Venezuela
+            Plazos del CPC aplicables supletoriamente al procedimiento mercantil (Art. 8 CCo)
           </p>
         </div>
 
@@ -24,46 +23,41 @@ export default function PlazosPage() {
             <Card>
               <CardHeader>
                 <h2 className="font-semibold text-corporativo-700">
-                  Calendario de Plazos
+                  Vencimientos por Caso
                 </h2>
               </CardHeader>
               <CardContent>
-                <PlazoMercantilCalendar plazos={[]} />
+                <p className="text-corporativo-400 text-sm text-center py-8">
+                  No hay plazos activos. Registre una demanda para ver vencimientos calculados automáticamente.
+                </p>
               </CardContent>
             </Card>
           </div>
 
-          <div>
+          <div className="space-y-4">
             <Card>
               <CardHeader>
                 <h2 className="font-semibold text-corporativo-700">
-                  Plazos del Código de Comercio
+                  Tabla de Plazos (CPC)
                 </h2>
               </CardHeader>
               <CardContent>
-                <div className="space-y-3">
-                  {PLAZOS_MERCANTILES.map((plazo) => (
+                <div className="space-y-2">
+                  {PLAZOS_PROCESALES.map((plazo) => (
                     <div
-                      key={plazo.nombre}
-                      className="p-3 rounded-xl bg-corporativo-50 border border-corporativo-100"
+                      key={plazo.etapa}
+                      className="p-2 rounded-lg bg-corporativo-50 border border-corporativo-100"
                     >
                       <div className="flex items-center justify-between">
-                        <h4 className="text-sm font-medium text-corporativo-700">
-                          {plazo.nombre}
+                        <h4 className="text-xs font-medium text-corporativo-700">
+                          {plazo.etapa}
                         </h4>
-                        <Badge
-                          variant={
-                            plazo.tipo === 'habiles'
-                              ? 'pendiente'
-                              : 'completado'
-                          }
-                        >
-                          {plazo.tipo === 'habiles' ? 'Hábiles' : 'Continuos'}
+                        <Badge variant="pendiente">
+                          {plazo.dias}d
                         </Badge>
                       </div>
-                      <p className="text-xs text-corporativo-500 mt-1">
-                        {plazo.articulo} - {plazo.dias} días{' '}
-                        {plazo.tipo === 'habiles' ? 'hábiles' : 'continuos'}
+                      <p className="text-xs text-corporativo-500 mt-0.5">
+                        {plazo.articulo} · {plazo.dias} días
                       </p>
                     </div>
                   ))}

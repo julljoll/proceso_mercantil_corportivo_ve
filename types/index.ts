@@ -1,19 +1,3 @@
-export type SociedadType = 'SA' | 'SRL' | 'SCS' | 'CA' | 'SCA'
-
-export type SociedadEstado = 'activa' | 'inactiva' | 'disuelta' | 'liquidacion' | 'suspension'
-
-export type TipoAsamblea = 'ordinaria' | 'extraordinaria' | 'especial' | 'unanimidad'
-
-export type TipoPlazo = 'continuos' | 'habiles'
-
-export type EstadoPlazo = 'pendiente' | 'cumplido' | 'vencido' | 'proximo'
-
-export type EstadoActa = 'borrador' | 'firmada' | 'registrada' | 'anulada'
-
-export type TipoLibro = 'diario' | 'mayor' | 'inventario' | 'actas' | 'accionistas'
-
-export type Role = 'admin' | 'abogado' | 'asistente' | 'cliente'
-
 export type TipoProcedimiento = 'ordinario' | 'breve' | 'ejecutivo'
 
 export type TipoAccionMercantil =
@@ -33,107 +17,17 @@ export type EstadDemanda = 'borrador' | 'presentada' | 'admitida' | 'en_curso' |
 
 export type TipoMedidaCautelar = 'embargo' | 'secuestro' | 'prohibicion_enajenar' | 'nombramiento_admin'
 
-export interface Sociedad {
-  id: string
-  denominacion: string
-  rif: string
-  tipo: SociedadType
-  estado: SociedadEstado
-  capitalSuscrito: number
-  capitalPagado: number
-  fechaConstitucion: Date
-  numeroRegistro: string
-  tomoRegistro: string
-  fechaRegistro: Date
-  domicilio: string
-  objetoSocial: string
-  duracion: string
-  representanteLegal: string
-  created_at: Date
-  updated_at: Date
-}
-
-export interface Accionista {
-  id: string
-  sociedadId: string
-  nombre: string
-  identificacion: string
-  tipoPersona: 'natural' | 'juridica'
-  numeroAcciones: number
-  tipoAcciones: 'nominativas' | 'portador'
-  porcentajeParticipacion: number
-  fechaIngreso: Date
-}
-
-export interface Asamblea {
-  id: string
-  sociedadId: string
-  numeroActa: number
-  tipo: TipoAsamblea
-  fechaConvocatoria: Date
-  fechaCelebracion: Date
-  capitalPresente: number
-  quorumPorcentaje: number
-  estado: EstadoActa
-  created_at: Date
-}
-
-export interface Acta {
-  id: string
-  asambleaId: string
-  sociedadId: string
-  numeroActa: number
-  tipo: TipoAsamblea
-  fecha: Date
-  contenido: string
-  estado: EstadoActa
-  libroFolio: string
-  fechaRegistroMercantil?: Date
-  created_at: Date
-  updated_at: Date
-}
-
-export interface PlazoMercantil {
-  id: string
-  sociedadId: string
-  concepto: string
-  articulo: string
-  fechaInicio: Date
-  fechaVencimiento: Date
-  tipo: TipoPlazo
-  estado: EstadoPlazo
-  diasRestantes: number
-  notificaciones: number
-  created_at: Date
-}
-
-export interface FeriadoJudicial {
-  id: string
-  fecha: Date
-  descripcion: string
-  tipo: 'nacional' | 'judicial' | 'mercantil'
-  recurrente: boolean
-}
-
-export interface LibroComercio {
-  id: string
-  sociedadId: string
-  tipo: TipoLibro
-  numeroLibro: number
-  fechaApertura: Date
-  fechaCierre: Date
-  folios: number
-  estaAlDia: boolean
-}
+export type Role = 'admin' | 'abogado' | 'asistente' | 'cliente'
 
 export interface DemandaMercantil {
   id: string
   numeroExpediente: string
-  sociedadId?: string
   actorNombre: string
   actorId: string
+  actorRepresentante?: string
   demandadoNombre: string
   demandadoId: string
+  demandadoRepresentante?: string
   tipoAccion: TipoAccionMercantil
   procedimiento: TipoProcedimiento
   hechos: string[]
@@ -141,11 +35,13 @@ export interface DemandaMercantil {
   pretensiones: string[]
   cuantia: number
   tribunal: string
+  juez?: string
   estado: EstadDemanda
-  fechaPresentacion: Date
+  fechaPresentacion?: Date
   fechaCitacion?: Date
   fechaContestacion?: Date
   fechaSentencia?: Date
+  notas?: string
   created_at: Date
   updated_at: Date
 }
@@ -167,8 +63,40 @@ export interface MedidaCautelarType {
   demandaId: string
   tipo: TipoMedidaCautelar
   bienes: string
-  monto: number
+  monto?: number
   decretada: boolean
   fechaSolicitud: Date
   fechaDecreto?: Date
+}
+
+export interface Audiencia {
+  id: string
+  demandaId: string
+  tipo: 'preliminar' | 'conciliacion' | 'pruebas' | 'informes' | 'sentencia' | 'otra'
+  fecha: Date
+  hora: string
+  lugar: string
+  notas?: string
+  realizada: boolean
+  resultado?: string
+}
+
+export interface Documento {
+  id: string
+  demandaId: string
+  nombre: string
+  tipo: 'escrito' | 'prueba' | 'sentencia' | 'notificacion' | 'poder' | 'otro'
+  fecha: Date
+  archivo?: string
+  notas?: string
+}
+
+export interface Alerta {
+  id: string
+  demandaId: string
+  tipo: 'vencimiento' | 'audiencia' | 'notificacion' | 'recordatorio'
+  mensaje: string
+  fechaAlerta: Date
+  leida: boolean
+  enviada: boolean
 }
