@@ -14,6 +14,7 @@ import {
   Menu,
   X,
   ChevronRight,
+  Scale,
 } from 'lucide-react'
 
 interface NavItem {
@@ -24,6 +25,7 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { label: 'Dashboard', href: '/dashboard', icon: <LayoutDashboard size={20} /> },
+  { label: 'Demandas', href: '/demandas', icon: <Scale size={20} /> },
   { label: 'Sociedades', href: '/sociedades', icon: <Building2 size={20} /> },
   { label: 'Actas', href: '/actas', icon: <FileText size={20} /> },
   { label: 'Plazos', href: '/plazos', icon: <Clock size={20} /> },

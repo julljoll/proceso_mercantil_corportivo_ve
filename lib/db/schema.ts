@@ -19,6 +19,14 @@ export const tipoPlazoEnum = pgEnum('tipo_plazo', ['continuos', 'habiles'])
 export const estadoPlazoEnum = pgEnum('estado_plazo', ['pendiente', 'cumplido', 'vencido', 'proximo'])
 export const tipoLibroEnum = pgEnum('tipo_libro', ['diario', 'mayor', 'inventario', 'actas', 'accionistas'])
 export const roleEnum = pgEnum('role', ['admin', 'abogado', 'asistente', 'cliente'])
+export const tipoProcedimientoEnum = pgEnum('tipo_procedimiento', ['ordinario', 'breve', 'ejecutivo'])
+export const tipoAccionEnum = pgEnum('tipo_accion', [
+  'cobro_pesos', 'cobro_dolares', 'cumplimiento_contrato', 'resolucion_contrato',
+  'nulidad_acto', 'impugnacion_asamblea', 'indemnizacion_daños', 'rendicion_cuentas',
+  'disolucion_sociedad', 'exclusion_socio', 'via_ejecutiva',
+])
+export const estadoDemandaEnum = pgEnum('estado_demanda', ['borrador', 'presentada', 'admitida', 'en_curso', 'sentenciada', 'apelada', 'firme'])
+export const tipoMedidaCautelarEnum = pgEnum('tipo_medida_cautelar', ['embargo', 'secuestro', 'prohibicion_enajenar', 'nombramiento_admin'])
 
 export const sociedades = pgTable('sociedades', {
   id: serial('id').primaryKey(),
@@ -111,4 +119,51 @@ export const librosComercio = pgTable('libros_comercio', {
   fechaCierre: date('fecha_cierre'),
   folios: integer('folios').default(0),
   estaAlDia: boolean('esta_al_dia').notNull().default(true),
+})
+
+export const demandasMercantiles = pgTable('demandas_mercantiles', {
+  id: serial('id').primaryKey(),
+  numeroExpediente: varchar('numero_expediente', { length: 50 }).notNull().unique(),
+  sociedadId: integer('sociedad_id').references(() => sociedades.id),
+  actorNombre: varchar('actor_nombre', { length: 200 }).notNull(),
+  actorId: varchar('actor_id', { length: 20 }).notNull(),
+  demandadoNombre: varchar('demandado_nombre', { length: 200 }).notNull(),
+  demandadoId: varchar('demandado_id', { length: 20 }).notNull(),
+  tipoAccion: tipoAccionEnum('tipo_accion').notNull(),
+  procedimiento: tipoProcedimientoEnum('procedimiento').notNull(),
+  hechos: text('hechos').notNull(),
+  fundamentos: text('fundamentos').notNull(),
+  pretensiones: text('pretensiones').notNull(),
+  cuantia: decimal('cuantia', { precision: 18, scale: 2 }).notNull(),
+  tribunal: varchar('tribunal', { length: 200 }).notNull(),
+  estado: estadoDemandaEnum('estado').notNull().default('borrador'),
+  fechaPresentacion: date('fecha_presentacion'),
+  fechaCitacion: date('fecha_citacion'),
+  fechaContestacion: date('fecha_contestacion'),
+  fechaSentencia: date('fecha_sentencia'),
+  created_at: timestamp('created_at').defaultNow().notNull(),
+  updated_at: timestamp('updated_at').defaultNow().notNull(),
+})
+
+export const etapasDemanda = pgTable('etapas_demanda', {
+  id: serial('id').primaryKey(),
+  demandaId: integer('demanda_id').references(() => demandasMercantiles.id).notNull(),
+  etapa: varchar('etapa', { length: 100 }).notNull(),
+  articulo: varchar('articulo', { length: 50 }),
+  fechaInicio: date('fecha_inicio').notNull(),
+  fechaFin: date('fecha_fin').notNull(),
+  dias: integer('dias').notNull(),
+  completado: boolean('completado').notNull().default(false),
+  estado: varchar('estado', { length: 20 }).notNull().default('pendiente'),
+})
+
+export const medidasCautelares = pgTable('medidas_cautelares', {
+  id: serial('id').primaryKey(),
+  demandaId: integer('demanda_id').references(() => demandasMercantiles.id).notNull(),
+  tipo: tipoMedidaCautelarEnum('tipo').notNull(),
+  bienes: text('bienes').notNull(),
+  monto: decimal('monto', { precision: 18, scale: 2 }),
+  decretada: boolean('decretada').notNull().default(false),
+  fechaSolicitud: date('fecha_solicitud').notNull().defaultNow(),
+  fechaDecreto: date('fecha_decreto'),
 })

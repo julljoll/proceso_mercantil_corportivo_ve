@@ -1,0 +1,129 @@
+titulo: "Código de Procedimiento Civil de Venezuela"
+vigencia: "1986 - Actualidad"
+ultima_reforma: "Gaceta Oficial N° 4.209 Extraordinario del 18 de septiembre de 1990"
+fuente: "https://venezuela.justia.com/federales/codigos/codigo-de-procedimiento-civil/"
+aplicacion_mercantil: "Supletorio del Código de Comercio en materia procesal (Art. 8 CCo). Regula el procedimiento para demandas mercantiles."
+
+libros:
+  - numero: 1
+    titulo: "Del Proceso en General"
+    articulos_clave:
+      - numero: 340
+        texto: "La demanda debe contener: 1) tribunal competente; 2) identificación del actor; 3) domicilio del actor; 4) identificación del demandado; 5) objeto de la demanda; 6) hechos; 7) fundamentos de derecho; 8) pruebas; 9) dirección del demandado."
+      - numero: 341
+        texto: "Admisión de la demanda. El Juez la admitirá si no es contraria al orden público, a las buenas costumbres o a disposición expresa de la ley."
+      - numero: 344
+        texto: "Emplazamiento: el demandado tiene 20 días para comparecer desde su citación."
+      - numero: 346
+        texto: "Cuestiones previas: 11 causales de defensa previa que deben oponerse antes de la contestación."
+      - numero: 358
+        texto: "Contestación de la demanda: dentro de los 20 días siguientes a la citación del demandado."
+      - numero: 361
+        texto: "En la contestación deben oponerse todas las defensas y excepciones."
+      - numero: 396
+        texto: "Lapso probatorio: 15 días para promover pruebas, 30 días para evacuarlas."
+      - numero: 511
+        texto: "Informes: 10 días para presentar informes escritos."
+      - numero: 515
+        texto: "Sentencia: debe dictarse dentro de los 60 días siguientes al término de los informes."
+
+  - numero: 2
+    titulo: "Del Procedimiento Ordinario"
+    articulos_clave:
+      - numero: 630
+        texto: "Vía ejecutiva: procede cuando hay título ejecutivo que compruebe la obligación."
+      - numero: 631
+        texto: "Títulos ejecutivos: instrumentos públicos, instrumentos privados reconocidos, facturas aceptadas, letras de cambio, pagarés, cheques."
+      - numero: 640
+        texto: "Embargo ejecutivo: se decreta con la admisión de la demanda ejecutiva."
+      - numero: 646
+        texto: "Oposición a la vía ejecutiva: 8 días para oponerse."
+      - numero: 649
+        texto: "Apertura a pruebas si la oposición lo requiere: 15 días."
+      - numero: 585
+        texto: "Medidas cautelares: proceden si hay riesgo manifiesto de que quede ilusoria la ejecución del fallo."
+      - numero: 588
+        texto: "Medidas cautelares típicas: embargo, secuestro, prohibición de enajenar y gravar."
+
+  - numero: 3
+    titulo: "Del Procedimiento Breve"
+    articulos_clave:
+      - numero: 881
+        texto: "Procedimiento breve: demandas cuya cuantía no exceda el límite legal."
+      - numero: 882
+        texto: "Admisión y citación con 20 días para contestar."
+      - numero: 883
+        texto: "Contestación: debe hacerse dentro de los 20 días."
+      - numero: 889
+        texto: "Pruebas: 10 días para promover y evacuar."
+      - numero: 893
+        texto: "Sentencia: 30 días después de los informes."
+      - numero: 894
+        texto: "Recurso de apelación a un solo efecto."
+
+  - numero: 4
+    titulo: "De los Recursos"
+    articulos_clave:
+      - numero: 288
+        texto: "Recurso de apelación: procede contra sentencias y autos que causen gravamen irreparable."
+      - numero: 298
+        texto: "Apelación en ambos efectos: suspende la ejecución."
+      - numero: 299
+        texto: "Apelación en un solo efecto: la causa sigue su curso."
+      - numero: 312
+        texto: "Recurso de casación: contra sentencias de los Tribunales Superiores."
+
+plazos_procesales_clave:
+  - concepto: "Emplazamiento para contestar demanda"
+    articulo: "Art. 344 CPC"
+    plazo: 20
+    tipo: "continuos"
+  - concepto: "Contestación de demanda"
+    articulo: "Art. 358 CPC"
+    plazo: 20
+    tipo: "continuos"
+  - concepto: "Promoción de pruebas"
+    articulo: "Art. 396 CPC"
+    plazo: 15
+    tipo: "continuos"
+  - concepto: "Evacuación de pruebas"
+    articulo: "Art. 396 CPC"
+    plazo: 30
+    tipo: "continuos"
+  - concepto: "Informes"
+    articulo: "Art. 511 CPC"
+    plazo: 10
+    tipo: "continuos"
+  - concepto: "Sentencia definitiva"
+    articulo: "Art. 515 CPC"
+    plazo: 60
+    tipo: "continuos"
+  - concepto: "Oposición vía ejecutiva"
+    articulo: "Art. 646 CPC"
+    plazo: 8
+    tipo: "continuos"
+  - concepto: "Pruebas en vía ejecutiva"
+    articulo: "Art. 649 CPC"
+    plazo: 15
+    tipo: "continuos"
+  - concepto: "Promoción pruebas procedimiento breve"
+    articulo: "Art. 889 CPC"
+    plazo: 10
+    tipo: "continuos"
+  - concepto: "Sentencia procedimiento breve"
+    articulo: "Art. 893 CPC"
+    plazo: 30
+    tipo: "continuos"
+  - concepto: "Apelación"
+    articulo: "Art. 298 CPC"
+    plazo: 5
+    tipo: "continuos"
+  - concepto: "Casación"
+    articulo: "Art. 312 CPC"
+    plazo: 10
+    tipo: "continuos"
+
+excepciones:
+  - "Las materias mercantiles se rigen primero por el Código de Comercio y supletoriamente por el CPC (Art. 8 CCo)"
+  - "La vía ejecutiva solo procede con título ejecutivo (Art. 630 CPC)"
+  - "El procedimiento breve aplica a demandas de menor cuantía según el TSJ"

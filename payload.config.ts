@@ -10,6 +10,8 @@ import { Accionistas } from './collections/Accionistas'
 import { PlazosMercantiles } from './collections/PlazosMercantiles'
 import { FeriadosJudiciales } from './collections/FeriadosJudiciales'
 import { Usuarios } from './collections/Usuarios'
+import { DemandasMercantiles } from './collections/DemandasMercantiles'
+import { MedidasCautelares } from './collections/MedidasCautelares'
 
 export default buildConfig({
   serverURL: process.env.PAYLOAD_PUBLIC_SERVER_URL || 'http://localhost:3000',
@@ -29,6 +31,8 @@ export default buildConfig({
     Actas,
     PlazosMercantiles,
     FeriadosJudiciales,
+    DemandasMercantiles,
+    MedidasCautelares,
   ],
   typescript: {
     outputFile: path.resolve(__dirname, 'payload-types.ts'),

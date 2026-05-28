@@ -24,6 +24,7 @@
     "raiz": {
       "app/": "Rutas y layouts de Next.js (App Router)",
       "app/dashboard/": "Panel principal del corporativo",
+      "app/demandas/": "Demandas y procesos judiciales mercantiles",
       "app/sociedades/": "Gestión de sociedades mercantiles",
       "app/actas/": "Libro de actas de asambleas y juntas",
       "app/casos/": "Casos y procedimientos mercantiles",
@@ -49,14 +50,14 @@
     "components_atomic_design": {
       "atoms/": "Botones, inputs, badges, íconos",
       "molecules/": "DateField, StatusBadge, SearchBar, CompanyCard",
-      "organisms/": "SociedadForm, ActaForm, AsambleaTimeline, PlazoCalendar",
+      "organisms/": "SociedadForm, ActaForm, AsambleaTimeline, PlazoCalendar, DemandaForm, EtapasProcesalesTimeline",
       "templates/": "DashboardLayout, SociedadLayout, ActasLayout",
       "pages/": "Vistas finales con datos reales"
     }
   },
 
   "rag_integracion": {
-    "descripcion": "La IA consulta lib/rag/leyes/ antes de generar código sobre normas mercantiles venezolanas. Fuentes primarias: Código de Comercio, Ley de Mercado de Capitales, Ley General de Bancos, Código Civil (supletorio), Ley de Registros y Notarías.",
+    "descripcion": "La IA consulta lib/rag/leyes/ antes de generar código sobre normas mercantiles venezolanas. Fuentes primarias: Código de Comercio, Ley de Mercado de Capitales, Código de Procedimiento Civil, Código Civil (supletorio), Ley de Registros y Notarías.",
     "formato_leyes": {
       "pdf": "Original, convertir a .txt",
       "txt": "Texto plano extraído",
@@ -73,11 +74,15 @@
       "TypeScript strict: true obligatorio.",
       "Fechas exclusivamente con date-fns, zona horaria Venezuela (America/Caracas).",
       "Plazos mercantiles se calculan en lib/legal-rules/plazos-mercantiles.ts, nunca en componentes.",
+      "Plazos procesales se calculan en lib/legal-rules/plazos-procesales-mercantiles.ts",
+      "Demandas mercantiles se validan con lib/legal-rules/demanda-mercantil.ts",
+      "Vía ejecutiva se gestiona con lib/legal-rules/via-ejecutiva-mercantil.ts",
       "Cada componente debe tener su archivo .test.tsx en la misma carpeta.",
       "Consultas DB con Drizzle ORM, nunca SQL crudo.",
       "Mensajes al usuario centralizados en lib/ui/notifications.ts.",
       "Las sociedades mercantiles usan el tipo SociedadType (SA, SRL, SCS, CA) definido en types/index.ts.",
-      "El libro de actas debe seguir la numeración correlativa del Código de Comercio (Art. 44)."
+      "El libro de actas debe seguir la numeración correlativa del Código de Comercio (Art. 44).",
+      "El CPC es supletorio del Código de Comercio en materia procesal (Art. 8 CCo)"
     ],
     "estilo_de_codigo": "Prettier (semicolons, single quotes, 80 columnas).",
     "nomenclatura": {

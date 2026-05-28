@@ -14,6 +14,25 @@ export type TipoLibro = 'diario' | 'mayor' | 'inventario' | 'actas' | 'accionist
 
 export type Role = 'admin' | 'abogado' | 'asistente' | 'cliente'
 
+export type TipoProcedimiento = 'ordinario' | 'breve' | 'ejecutivo'
+
+export type TipoAccionMercantil =
+  | 'cobro_pesos'
+  | 'cobro_dolares'
+  | 'cumplimiento_contrato'
+  | 'resolucion_contrato'
+  | 'nulidad_acto'
+  | 'impugnacion_asamblea'
+  | 'indemnizacion_daños'
+  | 'rendicion_cuentas'
+  | 'disolucion_sociedad'
+  | 'exclusion_socio'
+  | 'via_ejecutiva'
+
+export type EstadDemanda = 'borrador' | 'presentada' | 'admitida' | 'en_curso' | 'sentenciada' | 'apelada' | 'firme'
+
+export type TipoMedidaCautelar = 'embargo' | 'secuestro' | 'prohibicion_enajenar' | 'nombramiento_admin'
+
 export interface Sociedad {
   id: string
   denominacion: string
@@ -105,4 +124,51 @@ export interface LibroComercio {
   fechaCierre: Date
   folios: number
   estaAlDia: boolean
+}
+
+export interface DemandaMercantil {
+  id: string
+  numeroExpediente: string
+  sociedadId?: string
+  actorNombre: string
+  actorId: string
+  demandadoNombre: string
+  demandadoId: string
+  tipoAccion: TipoAccionMercantil
+  procedimiento: TipoProcedimiento
+  hechos: string[]
+  fundamentos: string[]
+  pretensiones: string[]
+  cuantia: number
+  tribunal: string
+  estado: EstadDemanda
+  fechaPresentacion: Date
+  fechaCitacion?: Date
+  fechaContestacion?: Date
+  fechaSentencia?: Date
+  created_at: Date
+  updated_at: Date
+}
+
+export interface EtapaDemanda {
+  id: string
+  demandaId: string
+  etapa: string
+  articulo: string
+  fechaInicio: Date
+  fechaFin: Date
+  dias: number
+  completado: boolean
+  estado: 'pendiente' | 'activo' | 'completado' | 'vencido'
+}
+
+export interface MedidaCautelarType {
+  id: string
+  demandaId: string
+  tipo: TipoMedidaCautelar
+  bienes: string
+  monto: number
+  decretada: boolean
+  fechaSolicitud: Date
+  fechaDecreto?: Date
 }

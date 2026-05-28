@@ -1,0 +1,141 @@
+import type { CollectionConfig } from 'payload/types'
+
+export const DemandasMercantiles: CollectionConfig = {
+  slug: 'demandas-mercantiles',
+  admin: {
+    useAsTitle: 'numeroExpediente',
+    group: 'Mercantil Corporativo',
+    defaultColumns: ['numeroExpediente', 'tipoAccion', 'procedimiento', 'demandadoNombre', 'estado', 'fechaPresentacion'],
+  },
+  fields: [
+    {
+      name: 'numeroExpediente',
+      type: 'text',
+      required: true,
+      unique: true,
+      label: 'N° Expediente',
+    },
+    {
+      name: 'sociedad',
+      type: 'relationship',
+      relationTo: 'sociedades',
+      label: 'Sociedad (opcional)',
+    },
+    {
+      name: 'actorNombre',
+      type: 'text',
+      required: true,
+      label: 'Actor',
+    },
+    {
+      name: 'actorId',
+      type: 'text',
+      required: true,
+      label: 'Cédula / RIF del Actor',
+    },
+    {
+      name: 'demandadoNombre',
+      type: 'text',
+      required: true,
+      label: 'Demandado',
+    },
+    {
+      name: 'demandadoId',
+      type: 'text',
+      required: true,
+      label: 'Cédula / RIF del Demandado',
+    },
+    {
+      name: 'tipoAccion',
+      type: 'select',
+      required: true,
+      options: [
+        { label: 'Cobro de Bolívares', value: 'cobro_pesos' },
+        { label: 'Cobro de Dólares', value: 'cobro_dolares' },
+        { label: 'Cumplimiento de Contrato', value: 'cumplimiento_contrato' },
+        { label: 'Resolución de Contrato', value: 'resolucion_contrato' },
+        { label: 'Nulidad de Acto', value: 'nulidad_acto' },
+        { label: 'Impugnación de Asamblea', value: 'impugnacion_asamblea' },
+        { label: 'Indemnización de Daños', value: 'indemnizacion_daños' },
+        { label: 'Rendición de Cuentas', value: 'rendicion_cuentas' },
+        { label: 'Disolución de Sociedad', value: 'disolucion_sociedad' },
+        { label: 'Exclusión de Socio', value: 'exclusion_socio' },
+        { label: 'Vía Ejecutiva', value: 'via_ejecutiva' },
+      ],
+    },
+    {
+      name: 'procedimiento',
+      type: 'select',
+      required: true,
+      options: [
+        { label: 'Ordinario', value: 'ordinario' },
+        { label: 'Breve', value: 'breve' },
+        { label: 'Ejecutivo', value: 'ejecutivo' },
+      ],
+    },
+    {
+      name: 'hechos',
+      type: 'textarea',
+      required: true,
+      label: 'Hechos de la Demanda',
+    },
+    {
+      name: 'fundamentos',
+      type: 'textarea',
+      required: true,
+      label: 'Fundamentos de Derecho',
+    },
+    {
+      name: 'pretensiones',
+      type: 'textarea',
+      required: true,
+      label: 'Pretensiones',
+    },
+    {
+      name: 'cuantia',
+      type: 'number',
+      required: true,
+      label: 'Cuantía (Bs.)',
+    },
+    {
+      name: 'tribunal',
+      type: 'text',
+      required: true,
+      label: 'Tribunal Competente',
+    },
+    {
+      name: 'estado',
+      type: 'select',
+      defaultValue: 'borrador',
+      options: [
+        { label: 'Borrador', value: 'borrador' },
+        { label: 'Presentada', value: 'presentada' },
+        { label: 'Admitida', value: 'admitida' },
+        { label: 'En Curso', value: 'en_curso' },
+        { label: 'Sentenciada', value: 'sentenciada' },
+        { label: 'Apelada', value: 'apelada' },
+        { label: 'Firme', value: 'firme' },
+      ],
+    },
+    {
+      name: 'fechaPresentacion',
+      type: 'date',
+      label: 'Fecha de Presentación',
+    },
+    {
+      name: 'fechaCitacion',
+      type: 'date',
+      label: 'Fecha de Citación',
+    },
+    {
+      name: 'fechaContestacion',
+      type: 'date',
+      label: 'Fecha de Contestación',
+    },
+    {
+      name: 'fechaSentencia',
+      type: 'date',
+      label: 'Fecha de Sentencia',
+    },
+  ],
+}
