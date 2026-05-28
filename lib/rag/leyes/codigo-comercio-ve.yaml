@@ -1,0 +1,96 @@
+titulo: "Código de Comercio de Venezuela"
+vigencia: "1919 - Actualidad"
+ultima_reforma: "Gaceta Oficial N° 5.889 Extraordinario del 31 de julio de 2008"
+fuente: "https://www.tsj.gob.ve/legislacion/codigo-de-comercio"
+
+libros:
+  - numero: 1
+    titulo: "De los Comerciantes y sus Obligaciones"
+    articulos_clave:
+      - numero: 1
+        texto: "Son comerciantes quienes ejercen actos de comercio de manera habitual y las sociedades mercantiles."
+      - numero: 10
+        texto: "Llevar contabilidad en libros Diario, Mayor e Inventario obligatoriamente."
+      - numero: 32
+        texto: "Los asientos en el libro Diario deben hacerse dentro de los 5 días hábiles siguientes a la operación."
+      - numero: 44
+        texto: "Las actas de asamblea deben numerarse correlativamente en el libro de actas."
+      - numero: 104
+        texto: "Toda persona que quiera ejercer el comercio debe solicitar inscripción en el Registro Mercantil."
+
+  - numero: 2
+    titulo: "De las Sociedades Mercantiles"
+    articulos_clave:
+      - numero: 200
+        texto: "Las sociedades mercantiles se rigen por este Código y por la voluntad de los socios."
+      - numero: 207
+        texto: "El documento constitutivo debe contener: nombre, domicilio, objeto, capital, aportes, administración."
+      - numero: 210
+        texto: "El Registro Mercantil debe registrar la sociedad dentro de los 15 días continuos."
+      - numero: 215
+        texto: "El extracto del documento constitutivo debe publicarse en un periódico dentro de los 5 días hábiles."
+      - numero: 224
+        texto: "El aumento de capital debe registrarse dentro de los 30 días continuos."
+      - numero: 238
+        texto: "Los accionistas tienen derecho de suscripción preferente por 30 días hábiles."
+      - numero: 277
+        texto: "La convocatoria a asamblea debe hacerse con 15 días hábiles de anticipación."
+      - numero: 290
+        texto: "La impugnación de asamblea debe intentarse dentro de los 15 días hábiles."
+      - numero: 301
+        texto: "Los estados financieros deben depositarse dentro de los 90 días continuos al cierre."
+      - numero: 304
+        texto: "Las cuentas anuales deben presentarse a la asamblea dentro de los 60 días continuos."
+      - numero: 340
+        texto: "La oposición a la fusión debe hacerse dentro de los 30 días hábiles."
+
+  - numero: 3
+    titulo: "De las Obligaciones y Contratos Mercantiles"
+    articulos_clave:
+      - numero: 646
+        texto: "El interés comercial se presume convenido salvo prueba en contrario."
+      - numero: 647
+        texto: "La mora en obligaciones mercantiles produce intereses desde el día del vencimiento."
+
+plazos_relevantes:
+  - concepto: "Registro de Sociedad"
+    articulo: "Art. 210"
+    plazo: 15
+    tipo: "continuos"
+  - concepto: "Publicación de Registro"
+    articulo: "Art. 215"
+    plazo: 5
+    tipo: "habiles"
+  - concepto: "Convocatoria a Asamblea"
+    articulo: "Art. 277"
+    plazo: 15
+    tipo: "habiles"
+  - concepto: "Depósito de Estados Financieros"
+    articulo: "Art. 301"
+    plazo: 90
+    tipo: "continuos"
+  - concepto: "Asiento en Libro Diario"
+    articulo: "Art. 32"
+    plazo: 5
+    tipo: "habiles"
+  - concepto: "Suscripción Preferente"
+    articulo: "Art. 238"
+    plazo: 30
+    tipo: "habiles"
+  - concepto: "Impugnación de Asamblea"
+    articulo: "Art. 290"
+    plazo: 15
+    tipo: "habiles"
+  - concepto: "Registro Aumento de Capital"
+    articulo: "Art. 224"
+    plazo: 30
+    tipo: "continuos"
+  - concepto: "Presentación de Cuentas Anuales"
+    articulo: "Art. 304"
+    plazo: 60
+    tipo: "continuos"
+
+excepciones:
+  - "Las sociedades irregulares no gozan de personalidad jurídica (Art. 212 CCo)"
+  - "Los menores de edad no pueden ser comerciantes sin autorización judicial"
+  - "Las sociedades accidentales no requieren registro (Art. 364 CCo)"

@@ -1,0 +1,154 @@
+{
+  "_comentario_global": "Skill adaptado al proceso mercantil corporativo venezolano. Regula sociedades mercantiles, asambleas, juntas directivas, libros de comercio, registro mercantil y plazos del Código de Comercio de Venezuela.",
+
+  "proyecto": {
+    "nombre": "MercantilCorpVE",
+    "descripcion": "Plataforma de gestión de procesos mercantiles corporativos venezolanos: sociedades, asambleas, actas, plazos legales, libros de comercio y registro mercantil.",
+    "version": "1.0.0",
+    "entorno": "Node.js 20+"
+  },
+
+  "stack_tecnologico": {
+    "frontend_backend": "Next.js 14+ con App Router",
+    "lenguaje": "TypeScript (estricto)",
+    "estilos": "Tailwind CSS + CSS Modules. Estética Mac/Apple: glassmorphism, bordes redondeados suaves, sombras sutiles, tipografía limpia, colores corporativos azul marino y dorado.",
+    "base_datos": "Neon (PostgreSQL serverless) con extensión pgvector",
+    "orm": "Drizzle ORM (consistente)",
+    "cms_backend_legal": "Payload CMS (integrado en Next.js)",
+    "calendario_notificaciones": "react-calendar + node-cron",
+    "ia_asistente": "DeepSeek-V4 (vía OpenCode o API)",
+    "testing": "Jest + React Testing Library + Playwright para E2E"
+  },
+
+  "estructura_de_carpetas": {
+    "raiz": {
+      "app/": "Rutas y layouts de Next.js (App Router)",
+      "app/dashboard/": "Panel principal del corporativo",
+      "app/sociedades/": "Gestión de sociedades mercantiles",
+      "app/actas/": "Libro de actas de asambleas y juntas",
+      "app/casos/": "Casos y procedimientos mercantiles",
+      "app/plazos/": "Calendario de plazos mercantiles",
+      "app/calendario/": "Feriados judiciales y días hábiles",
+      "app/usuarios/": "Gestión de usuarios y roles",
+      "components/": "Componentes UI por atomic design",
+      "lib/": {
+        "rag/leyes/": "Leyes mercantiles venezolanas (TXT y YAML)",
+        "rag/embeddings/": "Vectores generados",
+        "legal-rules/": "Reglas de plazos del Código de Comercio",
+        "db/": "Esquemas Drizzle y conexión Neon",
+        "calendar/": "Feriados judiciales y días hábiles VE",
+        "ai/": "Prompts y configuración IA",
+        "ui/": "Utilidades UI (notificaciones, toasts)",
+        "utils/": "Utilidades generales",
+        "hooks/": "Custom hooks React"
+      },
+      "types/": "Tipos TypeScript compartidos",
+      "public/": "Estáticos",
+      "__tests__/": "Tests unitarios y E2E"
+    },
+    "components_atomic_design": {
+      "atoms/": "Botones, inputs, badges, íconos",
+      "molecules/": "DateField, StatusBadge, SearchBar, CompanyCard",
+      "organisms/": "SociedadForm, ActaForm, AsambleaTimeline, PlazoCalendar",
+      "templates/": "DashboardLayout, SociedadLayout, ActasLayout",
+      "pages/": "Vistas finales con datos reales"
+    }
+  },
+
+  "rag_integracion": {
+    "descripcion": "La IA consulta lib/rag/leyes/ antes de generar código sobre normas mercantiles venezolanas. Fuentes primarias: Código de Comercio, Ley de Mercado de Capitales, Ley General de Bancos, Código Civil (supletorio), Ley de Registros y Notarías.",
+    "formato_leyes": {
+      "pdf": "Original, convertir a .txt",
+      "txt": "Texto plano extraído",
+      "yaml": "Metadatos: titulo, vigencia, libros (array con numero, titulo, articulos_clave), plazos_relevantes, excepciones"
+    },
+    "accion_al_inicio": "La IA debe leer todos los archivos .txt y .yaml en lib/rag/leyes/ y cargarlos como referencia inmutable antes de generar cualquier código.",
+    "actualizacion": "Si se modifica una ley, regenerar embeddings. La IA prioriza el texto plano directo sobre los embeddings."
+  },
+
+  "skill_comportamiento": {
+    "archivo_guia": "skill_mercantil_corporativo.jsonc",
+    "reglas_obligatorias": [
+      "Todos los componentes UI deben seguir atomic design.",
+      "TypeScript strict: true obligatorio.",
+      "Fechas exclusivamente con date-fns, zona horaria Venezuela (America/Caracas).",
+      "Plazos mercantiles se calculan en lib/legal-rules/plazos-mercantiles.ts, nunca en componentes.",
+      "Cada componente debe tener su archivo .test.tsx en la misma carpeta.",
+      "Consultas DB con Drizzle ORM, nunca SQL crudo.",
+      "Mensajes al usuario centralizados en lib/ui/notifications.ts.",
+      "Las sociedades mercantiles usan el tipo SociedadType (SA, SRL, SCS, CA) definido en types/index.ts.",
+      "El libro de actas debe seguir la numeración correlativa del Código de Comercio (Art. 44)."
+    ],
+    "estilo_de_codigo": "Prettier (semicolons, single quotes, 80 columnas).",
+    "nomenclatura": {
+      "componentes": "PascalCase (BotonPrincipal.tsx)",
+      "funciones": "camelCase (calcularPlazoMercantil)",
+      "constantes": "MAYUSCULAS_SEPARADAS_CON_GUIONES",
+      "archivos_de_reglas": "kebab-case (plazos-mercantiles.ts)"
+    }
+  },
+
+  "atomic_design_detallado": {
+    "atomos": [
+      "Button (variantes: primary, secondary, danger, ghost)",
+      "Input (text, date, number, rif, email)",
+      "Label",
+      "Icon (wrapper de lucide-react)",
+      "Badge (estados: activa, inactiva, disuelta, en-proceso, vencido, completado, pendiente)",
+      "StatusDot (indicador de estado sociedades)",
+      "RifInput (formateo automático J-XXXXXXXX-X)"
+    ],
+    "moleculas": [
+      "DateField (InputDate + Label + error)",
+      "SociedadStatusBadge (Badge con lógica de estado societario)",
+      "SearchBar (Input + Button buscar)",
+      "CompanyCard (resumen de sociedad mercantil)",
+      "ActaHeader (número de acta + fecha + tipo de asamblea)"
+    ],
+    "organismos": [
+      "SociedadForm (todos los campos para registro mercantil)",
+      "ActaForm (creación de actas de asamblea con numeración automática)",
+      "AsambleaTimeline (línea de tiempo de asambleas y juntas)",
+      "PlazoMercantilCalendar (calendario de plazos con días hábiles VE)",
+      "LibroDiarioTable (registro de operaciones mercantiles)",
+      "LibroMayorTable (cuentas mayores)"
+    ],
+    "templates": [
+      "DashboardLayout (sidebar + header + main con nav corporativo)",
+      "SociedadLayout (tabs: info, actas, plazos, libros)",
+      "ActasLayout (lista + detalle de actas)"
+    ]
+  },
+
+  "integracion_backend": {
+    "cms": "Payload CMS dentro de /app/(payload) para colecciones: Sociedades, Actas, Asambleas, Usuarios, PlazosMercantiles. Hooks de Payload disparan cálculos de plazos.",
+    "base_datos": "Neon PostgreSQL con tablas: sociedades, actas, asambleas, accionistas, libros_comercio, plazos, feriados_judiciales.",
+    "despliegue": "Vercel (automatizado desde GitHub), variables de entorno para Neon, Payload y Resend.",
+    "calendario_notificaciones": "Cron en Vercel/GitHub Actions revisa plazos pendientes y envía alertas por correo (Resend) con 5, 3 y 1 día de anticipación."
+  },
+
+  "plazos_mercantiles_clave": {
+    "base_legal": "Código de Comercio de Venezuela",
+    "dias_habiles": "Se usan días hábiles mercantiles (lunes a viernes, excluyendo feriados judiciales VE)",
+    "plazos_tipicos": [
+      { "nombre": "Registro de Sociedad", "articulo": "Art. 210", "dias": 15, "tipo": "continuos" },
+      { "nombre": "Publicación Registro", "articulo": "Art. 215", "dias": 5, "tipo": "habiles" },
+      { "nombre": "Convocatoria Asamblea", "articulo": "Art. 277", "dias": 15, "tipo": "habiles" },
+      { "nombre": "Depósito de Estados Financieros", "articulo": "Art. 301", "dias": 90, "tipo": "continuos" },
+      { "nombre": "Libro Diario - Plazo Asiento", "articulo": "Art. 32", "dias": 5, "tipo": "habiles" },
+      { "nombre": "Presentación de Cuentas Anuales", "articulo": "Art. 304", "dias": 60, "tipo": "continuos" },
+      { "nombre": "Suscripción Preferente", "articulo": "Art. 238", "dias": 30, "tipo": "habiles" },
+      { "nombre": "Impugnación de Asamblea", "articulo": "Art. 290", "dias": 15, "tipo": "habiles" },
+      { "nombre": "Registro de Aumento de Capital", "articulo": "Art. 224", "dias": 30, "tipo": "continuos" }
+    ]
+  },
+
+  "flujo_de_trabajo_con_ia": {
+    "instruccion_inicial": "La IA debe leer este skill completo y confirmar entendimiento enumerando 5 puntos clave.",
+    "por_cada_tarea": "Antes de codificar, indicar qué parte del RAG consultará y qué componente(s) atomic design generará o modificará.",
+    "generacion_de_componentes": "Crear primero .tsx y .test.tsx. Si requiere estilos únicos, crear .module.css.",
+    "validacion_final": "Verificar: TypeScript sin errores, tests pasan, plazos mercantiles correctos según Código de Comercio."
+  },
+
+  "ejemplo_de_prompt_para_iniciar": "\"Lee skill_mercantil_corporativo.jsonc y crea el framework completo: estructura de carpetas, componentes atómicos, configuración Next.js + Payload + Neon, esquemas Drizzle para Sociedad (SA, SRL, CA, SCS) con RIF J-XXXXXXXX-X, Actas de Asamblea con numeración Art. 44, y cálculo de plazos mercantiles con días hábiles Venezuela.\""
+}

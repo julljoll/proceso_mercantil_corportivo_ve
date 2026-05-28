@@ -1,0 +1,119 @@
+{
+  "_comentario_global": "Este skill define el marco de trabajo completo para una app de gestión de procesos jurídicos civiles. La IA debe seguir estas reglas al pie de la letra.",
+
+  "proyecto": {
+    "nombre": "LegalProceduresApp",
+    "descripcion": "App para crear casos jurídicos, definir pasos procesales, y generar alertas calendario basadas en plazos legales.",
+    "version": "1.0.0",
+    "entorno": "Node.js 20+"
+  },
+
+  "stack_tecnologico": {
+    "frontend_backend": "Next.js 14+ con App Router",
+    "lenguaje": "TypeScript (estricto)",
+    "estilos": "Tailwind CSS + CSS Modules. Se debe aplicar en su totalidad una estética visual estilo Mac / Apple (Glassmorphism, bordes redondeados suaves, sombras sutiles, tipografía limpia, colores translúcidos y minimalismo).",
+    "base_datos": "Neon (PostgreSQL serverless) con extensión pgvector",
+    "orm": "Drizzle ORM o Prisma (consistente)",
+    "cms_backend_legal": "Payload CMS (integrado en Next.js)",
+    "calendario_notificaciones": "react-calendar + node-cron (para tareas programadas)",
+    "ia_asistente": "DeepSeek-V4 (vía OpenCode o API)",
+    "testing": "Jest + React Testing Library + Playwright para E2E"
+  },
+
+  "estructura_de_carpetas": {
+    "raiz": {
+      "app/": "Rutas y layouts de Next.js (App Router)",
+      "components/": "Todos los componentes UI por atomic design",
+      "lib/": {
+        "rag/": "Fuentes normativas para la IA",
+        "rag/leyes/": "PDFs, TXT y YAMLs de leyes",
+        "rag/embeddings/": "Vectores generados (opcional)",
+        "legal-rules/": "Reglas extraídas del skill (código TS)",
+        "db/": "Esquemas y conexiones a Neon",
+        "calendar/": "Lógica de plazos y feriados",
+        "ai/": "Prompts y configuración de la IA"
+      },
+      "public/": "Estáticos",
+      "skill.jsonc": "Este archivo",
+      ".cursorrules": "Reglas para Cursor/OpenCode (opcional)"
+    },
+    "components_atomic_design": {
+      "atoms/": "Botones, inputs, etiquetas (sin lógica de negocio)",
+      "molecules/": "Combinaciones de átomos (ej. campo de fecha con etiqueta)",
+      "organisms/": "Secciones completas (ej. formulario de caso)",
+      "templates/": "Layouts de página (sin datos específicos)",
+      "pages/": "Vistas finales (usan templates y organismos)"
+    }
+  },
+
+  "rag_integracion": {
+    "descripcion": "La IA debe consultar la carpeta lib/rag/leyes/ antes de generar cualquier código relacionado con normas o plazos.",
+    "formato_leyes": {
+      "pdf": "Original, pero debe convertirse a .txt para mejor procesamiento",
+      "txt": "Texto plano extraído del PDF",
+      "yaml": "Metadatos: titulo, vigencia, articulos_clave (array con numero y texto), plazos_relevantes, excepciones"
+    },
+    "accion_al_inicio": "La IA debe leer todos los archivos .txt y .yaml dentro de lib/rag/leyes/ y cargarlos en su contexto como referencia inmutable.",
+    "actualizacion": "Si se modifica una ley, el desarrollador debe regenerar los embeddings (si se usan) pero la IA debe priorizar el texto plano directo."
+  },
+
+  "skill_comportamiento": {
+    "archivo_guia": "skill.jsonc",
+    "reglas_obligatorias": [
+      "Todos los componentes UI deben seguir atomic design.",
+      "El código TypeScript debe pasar el modo estricto (strict: true).",
+      "Las fechas se manejan exclusivamente con date-fns (zona horaria local configurable).",
+      "Los plazos legales se calculan mediante funciones en lib/legal-rules/plazos.ts, no directamente en componentes.",
+      "Cada componente debe tener su archivo .test.tsx (Jest) en la misma carpeta.",
+      "Las consultas a base de datos se hacen mediante Drizzle/Prisma, nunca SQL crudo.",
+      "Los mensajes al usuario (toasts, modales) deben estar centralizados en lib/ui/notifications.ts."
+    ],
+    "estilo_de_codigo": "Prettier con configuración estándar (semicolons, single quotes, 80 columnas).",
+    "nomenclatura": {
+      "componentes": "PascalCase (BotonPrincipal.tsx)",
+      "funciones": "camelCase (calcularPlazo)",
+      "constantes": "MAYUSCULAS_SEPARADAS_CON_GUIONES",
+      "archivos_de_reglas": "kebab-case (plazos-civiles.ts)"
+    }
+  },
+
+  "atomic_design_detallado": {
+    "atomos": [
+      "Button (variantes: primary, secondary, danger)",
+      "Input (text, date, number)",
+      "Label",
+      "Icon (wrapper de lucide-react)",
+      "Badge (estados: pendiente, vencido, completado)"
+    ],
+    "moleculas": [
+      "DateField (InputDate + Label + mensaje error)",
+      "CaseStatusBadge (Badge con lógica de estado)",
+      "SearchBar (Input + Button buscar)"
+    ],
+    "organismos": [
+      "CaseForm (todos los campos para crear/editar caso)",
+      "ProcedureStepList (lista de pasos con acciones)",
+      "CalendarView (integración de react-calendar con eventos legales)"
+    ],
+    "templates": [
+      "DashboardLayout (sidebar + header + main)",
+      "CaseLayout (tabs de información del caso)"
+    ]
+  },
+
+  "integracion_backend": {
+    "cms": "Usar Payload CMS dentro de /app/(payload) para gestionar las colecciones de Casos, Pasos y Usuarios. La lógica de plazos se dispara desde hooks de Payload.",
+    "base_datos": "Neon PostgreSQL, con tabla de feriados judiciales (para cálculos de días hábiles).",
+    "despliegue": "Vercel (automatizado desde GitHub), con variables de entorno para Neon y Payload.",
+    "calendario_notificaciones": "Las alertas se generan mediante una función programada (cron en Vercel o GitHub Actions) que revisa la tabla de plazos pendientes y envía correos (Resend) o notificaciones push."
+  },
+
+  "flujo_de_trabajo_con_ia": {
+    "instruccion_inicial": "La IA debe leer este skill completo y confirmar que lo ha entendido, enumerando los 5 puntos clave que debe respetar.",
+    "por_cada_tarea": "Antes de escribir código, la IA debe indicar qué parte del RAG va a consultar y qué componente(s) de atomic design va a generar o modificar.",
+    "generacion_de_componentes": "Siempre crear primero el archivo .tsx y el .test.tsx. Si el componente requiere estilos únicos, crear .module.css.",
+    "validacion_final": "Al terminar una tarea, la IA debe ejecutar mentalmente (o sugerir comandos) para verificar: TypeScript sin errores, tests pasan, reglas de plazos correctas."
+  },
+
+  "ejemplo_de_prompt_para_iniciar": "\"Lee el archivo skill_inicio.jsonc y crea el framework de trabajo completo, incluyendo la estructura de carpetas, los componentes atómicos de ejemplo, la configuración de Next.js con Payload y Neon, y un caso de prueba de la colección 'ProcedimientoCivil' con 3 pasos y cálculo de plazos.\""
+}
